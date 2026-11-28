@@ -94,7 +94,7 @@ class ConstructionBoqItem(models.Model):
         if sum(weights.values()) <= 0:
             weights = {item.id: max(item.amount_total, 0.0) for item in self}
         if sum(weights.values()) <= 0:
-            weights = dict.fromkeys(self.ids, 1.0)
+            weights = {item.id: 1.0 for item in self}
         return weights
 
     def _get_progress_percent(self):
